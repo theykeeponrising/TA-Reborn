@@ -284,7 +284,7 @@ others. A mod's manifest can name:
   resolve: update TA Reborn, or turn the mod off. Its card shows a red lamp.
 
 When the order cannot be resolved, the problem takes the place of the effective order, with what
-puts it right: **ENABLE name** for a dependency installed but off, **GET name** for one the
+puts it right: **TURN ON name** for a dependency installed but off, **GET name** for one the
 catalogue can download, **SHOW name** for one its card says how to get (its website, a file you
 have), **INSTALL FROM FILE…** for one the catalogue does not know, and **TURN OFF name** for the mod
 that needs it, for a mod that needs a
@@ -299,7 +299,7 @@ mod out: the game starts without mods, and its title screen says why.
 | "X cannot be on with Y" | X's manifest says the two break each other: turn one of them off (**TURN OFF X** or **TURN OFF Y**). |
 | "X needs TA Reborn 1.0.7 or later" | Update TA Reborn (the launcher's Play page offers updates), or turn X off (**TURN OFF X**). |
 | "X is on, but its manifest … does not read: …" | Fix its `mod.toml` ([troubleshooting](#troubleshooting)). |
-| "X needs Y, which is not on" | Turn Y on (**ENABLE Y**), or turn X off (**TURN OFF X**). |
+| "X needs Y, which is not on" | Turn Y on (**TURN ON Y**), or turn X off (**TURN OFF X**). |
 | "X needs Y, which is not installed" | Install Y (**GET Y** where the catalogue has it), or turn X off (**TURN OFF X**). |
 | "These mods each need another loaded before them: …" | Their `depends` make a circle: one of the mods is wrong. |
 | "These mods need one another more than 64 deep: …" | A chain of dependencies too long: one of the mods is wrong. |
@@ -482,7 +482,7 @@ shows who lacks it.
 | Installed mods (the user folder) | `%APPDATA%\TA Reborn\mods\` | `~/.config/ta-reborn/mods/` |
 | The check's reports | `%APPDATA%\TA Reborn\cache\mod-validation\` | `…/cache/mod-validation/` |
 | Catalogue pictures, downloads and unpacking | `%APPDATA%\TA Reborn\cache\moddb\` | `…/cache/moddb/` |
-| Logs | `%APPDATA%\TA Reborn\logs\launcher.log` and `game.log` | `…/logs/` |
+| Logs | `%APPDATA%\TA Reborn\logs\launcher.log` (`launcher-previous.log`, the time before) and `game.log` | `…/logs/` |
 
 Each commander profile has settings of its own, so its own load order, hidden mods and extra
 folder; installed mods are shared by all of them. The settings' `[mods]` section:
@@ -787,7 +787,7 @@ The theme draws the battle's HUD, and only that:
 
 ```toml
 [theme]
-accent = "#5ab4ff"                      # titles, the chosen, the main action (TA Reborn's brass)
+accent = "#5ab4ff"                      # titles, the chosen, the light of lamps and of what is on
 text = "#dfe7ef"
 dim = "#8d9aa8"                         # labels and secondary text
 panel = "#18202b"                       # the panels' metal
@@ -808,16 +808,16 @@ accent = "#ff7a4d"
 
 | Key | What it colours | TA Reborn's own |
 | --- | --- | --- |
-| `accent` | Titles (the side's name on the top bar), the chosen, the main action (its button made of the accent as TA Reborn's is of brass, lettered in whatever reads on it), focus, the deck's tabs, lit keycaps. Its brighter and darker shades are made from it, unless `accent_bright` gives the brighter. | `#d8b456` |
-| `text` | Text; `text_bright` the headings and values (else made from `text`). | `#d8d3c4` |
-| `dim` | Labels and secondary text. | `#9e998a` |
-| `panel` | The panels' metal, where the side has no tiles of its own and no `panel_texture`, and the HUD's floating bars' (the replay bar, the chat, the goals); the background, the raised and the hovered from it, and the wells and lines unless `inset` and `line` give them. | `#1f1e1a` |
-| `inset`, `line` | Wells sunk in the panels (bars, fields); hairlines and borders. | `#0d0e09`, `#3c3932` |
-| `metal`, `energy` | The resource bar's metal and energy. | `#aab8c4`, `#f2d43c` |
-| `good`, `bad`, `info` | Health and lamps lit; damage and warnings; radar and allies. | `#78d65c`, `#e05e4a`, `#68b8e8` |
-| `button_text` | The buttons' stencil lettering. | `#e2deb6` |
+| `accent` | Titles (the side's name on the top bar), the chosen, focus, the deck's tabs, lit keycaps; and the light of the lamps and behind the main action's glass, which is green where a theme gives no accent. Its brighter and darker shades are made from it, unless `accent_bright` gives the brighter. | `#dedbb2`, its light `#4be34f` |
+| `text` | Text; `text_bright` the headings and values (else made from `text`). | `#c9c9a2` |
+| `dim` | Labels and secondary text. | `#9ea278` |
+| `panel` | The panels' metal, where the side has no tiles of its own and no `panel_texture`, and the HUD's floating bars' (the replay bar, the chat, the goals); the background, the raised and the hovered from it, and the wells and lines unless `inset` and `line` give them. | `#060b04` |
+| `inset`, `line` | Wells sunk in the panels (bars, fields); hairlines and borders. | `#0d0b05`, `#262e22` |
+| `metal`, `energy` | The resource bar's metal and energy. | `#96b6ff`, `#ffd454` |
+| `good`, `bad`, `info` | Health and lamps lit; damage and warnings; radar and allies. | `#4be350`, `#f45a44`, `#7ea6ec` |
+| `button_text` | The buttons' lettering. | `#c9c79c` |
 | `panel_texture`, `bar_texture` | Pictures (PNG, JPEG or a GIF's first frame, read by their content, up to 2048 pixels a side and 16 MB) in place of the side's own metal, `bitmaps/<side>guisidetile.pcx` and `<side>guitoptile.pcx`. Made seamless, a few hundred pixels across. | the side's tiles |
-| `font` | A TrueType or OpenType font (up to 16 MB) for the HUD's titles, numbers and buttons; TA Reborn's own gives the letters it lacks. It is set on the HUD's lines: scaled so that a line of it is as tall as one of TA Reborn's (1.2 times the size), its capitals in the middle of it, so a font whose line is taller than its letters looks smaller. Body text stays TA Reborn's. | Bahnschrift, else Sofia Sans |
+| `font` | A TrueType or OpenType font (up to 16 MB) for the HUD's titles, numbers and buttons; TA Reborn's own gives the letters it lacks. It is set on the HUD's lines: scaled so that a line of it is as tall as one of TA Reborn's (1.2 times the size), its capitals in the middle of it, so a font whose line is taller than its letters looks smaller. Body text stays TA Reborn's. | Sofia Sans |
 | `classic.text`, `classic.button_text`, `classic.dim`, `classic.pressed` | The classic HUD's lettering: its text, its buttons', dimmed, a button held down. | TA's |
 
 - Colours are written `#rrggbb` (or `#rgb`, `#rrggbbaa`). Anything left out keeps TA Reborn's
@@ -1754,7 +1754,7 @@ Supreme Commander's units are painted so. The format is in [FORMATS.md](FORMATS.
   model drawn as itself a moment before stays so down to 42 (no swapping back and forth as the
   camera shakes or a walker bobs). Its own surface names its paint, which may be smaller than the
   near model's: while that is being read, the near model is drawn in its place.
-- Models with surfaces take no skins, liveries or Reborn's plates and bolts: their paint is their
+- Models with surfaces take no skins, liveries or Reborn's wear and plates: their paint is their
   own, in either art style. Enhanced Classic lights it as Supreme Commander does (the specular
   map's green a broad, cool sheen); Reborn finishes it as it finishes TA's paint (greys without
   their cast, painted highlights on a shoulder, matte paint as glossy as the green is round about,
